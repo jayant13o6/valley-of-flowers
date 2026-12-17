@@ -1,0 +1,48 @@
+:root{color-scheme:dark;--ink:#fff8f0;--glass:rgba(10,14,34,.42);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body,#root{margin:0;height:100%;background:#050816;overflow:hidden}
+body{font:15px/1.45 "DM Sans",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+canvas{display:block;touch-action:none}
+.boot{position:fixed;inset:0;display:grid;place-items:center;margin:0;font:600 18px "DM Sans",sans-serif;color:#cfd6ff}
+.ui{position:fixed;inset:0;pointer-events:none}
+.ui>*{pointer-events:auto}
+header{position:absolute;left:18px;top:14px;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+h1{margin:0;font:700 34px/1.05 "Dancing Script",cursive;letter-spacing:.2px}
+.time{margin:4px 0 0;font-size:14px;opacity:.92}
+.time span:first-child{font-variant-numeric:tabular-nums;font-weight:600}
+.tag{margin-left:8px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:12px}
+.map{position:absolute;right:14px;top:14px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.7);box-shadow:0 6px 24px rgba(0,0,0,.4);pointer-events:none}
+.toast{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:grid;gap:2px;text-align:center;padding:10px 20px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;animation:pop .5s ease;pointer-events:none;max-width:min(90vw,420px)}
+.toast strong{font:700 26px/1.1 "Dancing Script",cursive}
+.toast span{font-size:13px;opacity:.85}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-8px)}}
+.btn{font:600 14px "DM Sans",sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:0 18px;min-height:44px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:hover{background:rgba(255,255,255,.14)}
+button:focus-visible,input:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.skip{position:absolute;right:16px;bottom:22px}
+.progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffb35c,#ff6d8a,#7d8bff);transform-origin:left;transform:scaleX(0)}
+.hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);margin:0;padding:8px 16px;background:var(--glass);border-radius:99px;font-size:14px;white-space:nowrap;pointer-events:none;animation:pop .8s ease}
+.found{position:absolute;left:18px;top:92px;pointer-events:none;max-width:200px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.found p{margin:0 0 6px;font-weight:600;font-size:13px;opacity:.9}
+.found ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.found li{font-size:13px;opacity:.45;display:flex;align-items:center;gap:8px}
+.found li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.found li.on{opacity:1}
+.found li.on::before{box-shadow:0 0 10px var(--g),0 0 0 1px #fff}
+.dock{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:0 14px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.pads{display:flex;gap:6px}
+.pad{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:14px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none}
+.pad:active{background:rgba(255,255,255,.25)}
+.clock{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--glass);border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px}
+.clock label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.clock input[type=checkbox]{width:18px;height:18px;accent-color:#ffb35c}
+.clock input[type=range]{width:130px;accent-color:#ffb35c}
+@media (max-width:640px){
+  h1{font-size:28px}
+  .map{width:104px;height:104px}
+  .found ul{display:none}
+  .hint{white-space:normal;text-align:center;width:max-content;max-width:90vw;bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){.toast,.hint{animation:none}}
